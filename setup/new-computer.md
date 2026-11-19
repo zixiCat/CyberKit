@@ -78,7 +78,7 @@ The user's standing preference is to use the current computer for the daily Acti
 
 Bare Hakase setup provisions one native completion heartbeat for the verified local manager, paused when idle. While delegated work needs tracking, the heartbeat checks every three minutes and reports each verified terminal outcome once. It pauses after the last outcome has been reported and resumes on a new dispatch if Hakase paused it for inactivity. Manual pauses are preserved. Verify the local manager chat, cadence and saved status in Codex Scheduled. An idle or unavailable executor status alone does not establish completion.
 
-For ordinary project executors, the user's dispatch preference remains `gpt-6.1-sol` with high reasoning and Normal speed. The shared Eruna executor is the specific exception: use `model: "gpt-6.1-terra"` and `thinking: "medium"` on creation and every authorized queue wake/follow-up. Check destination availability. Current dispatch tools expose model/reasoning but no speed control, so they cannot enforce or verify Normal speed; select it manually in the app when available. Never edit global settings to approximate it.
+For ordinary project executors, the user's dispatch preference remains `gpt-6.2-sol` with high reasoning and Normal speed. The shared Eruna executor is the specific exception: use `model: "gpt-6.1-terra"` and `thinking: "medium"` on creation and every authorized queue wake/follow-up. Check destination availability. Current dispatch tools expose model/reasoning but no speed control, so they cannot enforce or verify Normal speed; select it manually in the app when available. Never edit global settings to approximate it.
 
 ## Current gaps and completion check
 
