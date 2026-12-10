@@ -13,6 +13,18 @@ Copy your chosen pet's task from the table into Codex to install only that desig
 
 The packages use `hakase-simple` and `hakase-detailed` folders. The full Windows setup installs both designs along with instructions and skills.
 
+## Initialize a project's chats
+
+After Windows setup, ask Hakase:
+
+```text
+Use $hakase to initialize project chats for MyApp.
+```
+
+Replace `MyApp` with the project's name on this computer. Hakase verifies its checkout and existing chats, reuses or initializes `<Project name> Terminal` and `<Project name> Deploy`, and reports readiness without starting services or deploying. Terminal remains pinned under the existing convention. For actual tasks, request chats such as `Feat · Search filters` or `Fix · Login redirect`; no empty task chats are created during initialization.
+
+The [project-chat workflow](ChatGPT/.codex/skills/hakase/references/project-chats.md) is portable. Update/install CyberKit on another computer and make the same request in that computer's Hakase; it discovers its own projects and chats. Chat IDs, local paths, bindings and histories stay on their original computer. Repeating the request reuses verified active chats. This optional project step is separate from bare manager setup and the full Windows installation.
+
 ## Windows setup
 
 See the [full setup guide](setup/new-computer.md) and [private per-project instructions guide](setup/local-project-instructions.md). Each computer creates its own private files and project-folder mappings; CyberKit carries only the reusable recipe and generic template.

@@ -78,6 +78,8 @@ The user's standing preference is to use the current computer for the daily Acti
 
 Bare Hakase setup provisions one native completion heartbeat for the verified local manager, paused when idle. While delegated work needs tracking, the heartbeat checks every three minutes and reports each verified terminal outcome once. It pauses after the last outcome has been reported and resumes on a new dispatch if Hakase paused it for inactivity. Manual pauses are preserved. Verify the local manager chat, cadence and saved status in Codex Scheduled. An idle or unavailable executor status alone does not establish completion.
 
+Project chats are an optional next step: ask `$hakase initialize project chats for MyApp`, substituting a project registered on this computer. The [project-chat workflow](../ChatGPT/.codex/skills/hakase/references/project-chats.md) reuses or initializes Terminal and Deploy roles without running services or releases; Feat/Fix/Explore chats remain specific to requested tasks. The existing installer copies the workflow with Hakase. Bare Windows setup does not create project roles for every project, and Git never carries their local bindings or chat histories.
+
 For ordinary project executors, the user's dispatch preference remains `gpt-6.1-sol` with high reasoning and Normal speed. The shared Eruna executor is the specific exception: use `model: "gpt-6.1-terra"` and `thinking: "medium"` on creation and every authorized queue wake/follow-up. Check destination availability. Current dispatch tools expose model/reasoning but no speed control, so they cannot enforce or verify Normal speed; select it manually in the app when available. Never edit global settings to approximate it.
 
 ## Current gaps and completion check
