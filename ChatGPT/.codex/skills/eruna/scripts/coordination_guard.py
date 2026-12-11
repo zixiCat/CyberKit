@@ -19,6 +19,7 @@ MARKER = "CyberKit Hakase/Eruna coordination"
 REMINDER = (
     "Hakase/Eruna coordination: read the installed skill before its workflow. "
     "Hakase coordinates through verified project chats and matches actual completion evidence. "
+    "Reuse task chats only for the same task; separate concrete tasks get their own chats under the user's standing authorization. Read-only checking belongs in Explore, requested fixes in Fix, features in Feat. "
     "All projects share this computer's one verified Eruna executor and FIFO queue. "
     "For native desktop work, use the eruna skill: scoped user authorization, verify requester/executor, "
     "submit once, wake with GPT-6.1 Terra/Medium, and verify the durable result by job ID. "

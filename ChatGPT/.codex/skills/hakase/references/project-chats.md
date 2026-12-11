@@ -9,10 +9,14 @@ Use this workflow when the user explicitly asks to initialize a named project's 
 | `Terminal` | Reusable service lifecycle: start, stop, restart, health checks and service troubleshooting. Reuse healthy processes. |
 | `Deploy` | Reusable release preparation, deployment and post-deployment checks for the target the user authorizes. |
 | `Feat · <task>` | One feature's investigation, implementation, tests and browser validation. |
-| `Fix · <task>` | One bug's diagnosis, fix and validation. |
-| `Explore · <question>` | Optional investigation with a defined question and expected findings. |
+| `Fix · <task>` | One requested bug fix and its diagnosis and validation. |
+| `Explore · <question>` | Read-only log checks, diagnosis or explanation with a defined question and expected findings. |
 
-Create the two reusable role chats on project initialization. Create Feat, Fix or Explore chats only for a concrete task when the user explicitly requests a new task/chat; do not create empty placeholders. Reuse an existing chat already handling the same task. Completed task chats can be archived when the user requests cleanup; initialization itself does not archive, rename or unpin existing chats.
+Create the two reusable role chats on project initialization. For a newly requested concrete task, the user's standing project-task instruction authorizes its own Feat, Fix or Explore chat when no active chat handles that same task; no separate chat-creation confirmation is needed. Do not create empty placeholders or chats for merely possible future work. Reuse a task chat only for its same task and follow-ups. Sharing a project, environment, log source or tool does not qualify a separate issue for reuse. Preserve actual operation authorization and tool permissions. Completed task chats can be archived when the user requests cleanup; initialization itself does not archive, rename or unpin existing chats.
+
+Match the title to the requested action: checking logs or explaining an incident without implementation belongs in Explore, even if the symptom looks like a bug. Fix means a fix is requested; Feat means a feature change is requested. Do not turn an investigation into code changes or production operations without authorization. The user's latest purpose/name correction takes precedence.
+
+Before each task dispatch, identify the concrete problem and expected outcome and verify the candidate's history against both. Terminal and Deploy remain reusable role chats; task chats are not project-wide inboxes. If a task was misrouted, stop that scope in the old chat and let in-flight work settle, preserving its history and work. Hand off only verified relevant findings to the correct task chat, record its replacement dispatch locally, avoid duplicate execution and report the matched final outcome once. Do not rename the old task chat to hide the misroute.
 
 Keep all these chats under their native project with the short titles shown above, without a project-name prefix or automatic global pin. For example, MyApp contains `Terminal`, `Deploy`, and task chats such as `Feat · Search filters`. Match short titles using project/host/checkout metadata and verified purpose, never a title alone. Preserve existing titles and pins unless the user requests a naming/layout correction or cleanup. Such a correction authorizes renaming or moving the verified chats in scope, not creating replacements or changing unrelated projects. Hakase and Eruna remain separate shared chats; do not create another manager or desktop executor for each project.
 
