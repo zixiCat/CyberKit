@@ -65,9 +65,9 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(self.call("const {sky} = await import('@oai/sky');", caller="feature"), {})
         self.assertEqual(self.call("nodeRepl.write(1 + 1)", caller="feature"), {})
 
-    def test_default_browser_is_allowed_native_app_is_gated(self):
+    def test_edge_browser_is_allowed_native_app_is_gated(self):
         tool = "mcp__cua_repl__js"
-        self.assertEqual(self.call("await cua.createBrowserTab('iab', 'http://localhost')", "feature", tool), {})
+        self.assertEqual(self.call("await cua.createBrowserTab('edge', 'http://localhost', {sessionName: 'Review'})", "feature", tool), {})
         self.assertEqual(self.decision(self.call("await cua.getApp('Calculator')", "feature", tool)), "deny")
 
     def test_bracket_sky_receiver_is_gated(self):

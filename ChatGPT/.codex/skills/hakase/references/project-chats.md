@@ -39,7 +39,7 @@ Include this desktop handoff rule in initialized project chats and in new Feat/F
 
 Chats can read relevant same-project status and focused history with native tools; they do not continuously share context. Reverify current evidence before relying on an older readiness report. Feat/Fix chats keep implementation and browser checks; they route authorized service lifecycle work to Terminal. Deploy checks the relevant task's matched final evidence and current repository state before an authorized release. Hakase tracks only work it actually delegated.
 
-Sending to another chat requires the user's authorization for that task or an applicable explicit standing instruction. Initialization covers its setup messages, not blanket future operations. A received chat message is not authorization to send a callback. Preserve the browser route (GPT default, then Edge, then Eruna for a concrete unmet requirement); native desktop work uses the shared Eruna queue, never a direct UI instruction bypassing it.
+Sending to another chat requires the user's authorization for that task or an applicable explicit standing instruction. Initialization covers its setup messages, not blanket future operations. A received chat message is not authorization to send a callback. Preserve the browser route (Edge browser tools first, then shared Eruna for a concrete unmet requirement, normally operating Edge through native UI). GPT's built-in/in-app browsers are disabled; do not try or enable them. Native desktop work uses the shared Eruna queue, never a direct UI instruction bypassing it.
 
 ## Portable recipe, local bindings
 

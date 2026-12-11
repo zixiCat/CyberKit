@@ -24,8 +24,9 @@ REMINDER = (
     "submit once, wake with GPT-6.1 Terra/Medium, and verify the durable result by job ID. "
     "Only the bound executor holding a running claimed queue job may issue desktop UI calls. "
     "Busy/interrupted/missing ownership means no UI input; never replay an uncertain action. "
-    "Browser routing stays GPT default, then Edge, then Eruna for a verified unmet requirement "
-    "or the user's explicit route. A queue claim does not replace confirmations."
+    "Browser routing uses Edge browser tools by default; GPT built-in/in-app browsers are disabled. "
+    "Use shared Eruna when Edge tools cannot meet a verified requirement or the user requests Eruna, "
+    "normally operating Edge through native UI. A queue claim does not replace confirmations."
 )
 
 

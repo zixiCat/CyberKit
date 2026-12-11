@@ -28,7 +28,7 @@ Treat my voice transcripts as imperfect. Infer my intent from the surrounding co
 
 ### Browser control
 
-- For browser control, use GPT's default browser first. Use Edge only when the default browser cannot meet the task's requirements. Use Eruna only when Edge also cannot meet them. If I explicitly request Edge or Eruna, use that route directly.
+- For browser control, use Microsoft Edge by default. GPT's built-in/in-app browsers are disabled; skip them rather than trying or enabling them. Use available documented Edge browser tools in the requesting chat. If Edge browser tools cannot meet the task's requirements, use the shared Eruna queue, normally to operate Edge through native desktop UI, and include the concrete limitation. If I explicitly request Eruna, use that route directly.
 - Keep browser work in the requesting feature/investigation/validation chat and its browser tools. Do not delegate browser control to Eruna merely because it can control a desktop. Before falling back, identify the concrete unmet requirement or verified capability/access limitation; preserve it in any Eruna handoff. Native desktop app work can use Eruna directly.
 
 ### Project terminal chats
