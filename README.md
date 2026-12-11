@@ -21,7 +21,7 @@ After Windows setup, ask Hakase:
 Use $hakase to initialize project chats for MyApp.
 ```
 
-Replace `MyApp` with the project's name on this computer. Hakase verifies its checkout and existing chats, reuses or initializes `<Project name> Terminal` and `<Project name> Deploy`, and reports readiness without starting services or deploying. Terminal remains pinned under the existing convention. For actual tasks, request chats such as `Feat · Search filters` or `Fix · Login redirect`; no empty task chats are created during initialization.
+Replace `MyApp` with the project's name on this computer. Hakase verifies its checkout and existing chats, reuses or initializes `Terminal` and `Deploy` inside that project, and reports readiness without starting services or deploying. Titles have no project-name prefix, and project chats are not automatically pinned globally. For actual tasks, request chats such as `Feat · Search filters` or `Fix · Login redirect`; no empty task chats are created during initialization.
 
 The [project-chat workflow](ChatGPT/.codex/skills/hakase/references/project-chats.md) is portable. Update/install CyberKit on another computer and make the same request in that computer's Hakase; it discovers its own projects and chats. Chat IDs, local paths, bindings and histories stay on their original computer. Repeating the request reuses verified active chats. This optional project step is separate from bare manager setup and the full Windows installation.
 

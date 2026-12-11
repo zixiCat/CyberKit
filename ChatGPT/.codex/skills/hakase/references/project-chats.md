@@ -6,15 +6,15 @@ Use this workflow when the user explicitly asks to initialize a named project's 
 
 | Chat | Lifetime and scope |
 | --- | --- |
-| `<Project name> Terminal` | Reusable service lifecycle: start, stop, restart, health checks and service troubleshooting. Reuse healthy processes. |
-| `<Project name> Deploy` | Reusable release preparation, deployment and post-deployment checks for the target the user authorizes. |
+| `Terminal` | Reusable service lifecycle: start, stop, restart, health checks and service troubleshooting. Reuse healthy processes. |
+| `Deploy` | Reusable release preparation, deployment and post-deployment checks for the target the user authorizes. |
 | `Feat · <task>` | One feature's investigation, implementation, tests and browser validation. |
 | `Fix · <task>` | One bug's diagnosis, fix and validation. |
 | `Explore · <question>` | Optional investigation with a defined question and expected findings. |
 
 Create the two reusable role chats on project initialization. Create Feat, Fix or Explore chats only for a concrete task when the user explicitly requests a new task/chat; do not create empty placeholders. Reuse an existing chat already handling the same task. Completed task chats can be archived when the user requests cleanup; initialization itself does not archive, rename or unpin existing chats.
 
-Keep Terminal's project prefix and pin as required by the shared project-terminal instructions. Keep Deploy and task chats within the selected project; do not globally pin them unless requested. Preserve existing pins. A request for a different naming or pinning convention takes precedence. Hakase and Eruna remain separate shared chats; do not create another manager or desktop executor for each project.
+Keep all these chats under their native project with the short titles shown above, without a project-name prefix or automatic global pin. For example, MyApp contains `Terminal`, `Deploy`, and task chats such as `Feat · Search filters`. Match short titles using project/host/checkout metadata and verified purpose, never a title alone. Preserve existing titles and pins unless the user requests a naming/layout correction or cleanup. Such a correction authorizes renaming or moving the verified chats in scope, not creating replacements or changing unrelated projects. Hakase and Eruna remain separate shared chats; do not create another manager or desktop executor for each project.
 
 ## Discover and reuse on this computer
 
@@ -23,7 +23,7 @@ Keep Terminal's project prefix and pin as required by the shared project-termina
 3. Inspect relevant archived history when a recorded role binding is absent from active chats. Keep archived chats archived. Explicit initialization permits a new active role chat when no suitable active one exists; do not resurrect or message an archived one. Preserve unrelated active work. If several active candidates remain indistinguishable, report the conflict instead of creating another.
 4. For each missing role, create a project chat using the discovered project ID and `environment: { type: "local" }`, never a worktree or a replacement checkout. Apply the ordinary Hakase preference `model: "gpt-6.1-sol"`, `thinking: "high"`; preserve global defaults. Report unavailable model/settings rather than substituting. Native tools may not set or verify Normal speed. After an uncertain creation result, recheck native active chats/history before retrying. Never pass a queued client ID to a tool requiring a resolved thread ID.
 5. Supply the setup prompt below, filled with verified local context. For a reused role that lacks necessary initialization, send only the missing setup context when authorized by this initialization request; do not overwrite its active task or restart a healthy service. A known role chat busy on related work may be reused with its setup status pending until its matching initialization turn completes.
-6. Track actual setup dispatches through Hakase's existing registry and completion heartbeat. Match each final result to its initialization turn using native completion evidence. Verify project, host, role, model and required Terminal pin. Idle/not-loaded alone is not readiness. Report reused, created and pending roles once, with any concrete missing prerequisite.
+6. Track actual setup dispatches through Hakase's existing registry and completion heartbeat. Match each final result to its initialization turn using native completion evidence. Verify project, host, role, model and placement within the project. Idle/not-loaded alone is not readiness. Report reused, created and pending roles once, with any concrete missing prerequisite.
 
 ## Setup prompt
 
