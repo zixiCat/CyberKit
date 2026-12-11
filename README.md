@@ -33,6 +33,8 @@ The reusable [Eruna skill](ChatGPT/.codex/skills/eruna/SKILL.md) lets project ch
 
 For browser control, use GPT's default browser first, Edge if the default browser cannot meet the requirement, and Eruna only if Edge also cannot meet it. Explicit requests for Edge or Eruna select that route directly. Native desktop app work can use Eruna directly.
 
+The [Hakase/Eruna reliability guard](ChatGPT/.codex/skills/eruna/references/reliability.md) adds concise coordination context and checks recognized desktop calls against this computer's existing Eruna queue ownership. Eruna's bare setup provisions local hooks using the current interpreter and skill paths; Codex review/trust is required before activation. The guard is tested without controlling the desktop and does not replace user authorization or all tool/runtime safeguards. Generated hooks, trust, bindings and histories stay local.
+
 Sign in to Codex or ChatGPT desktop on the new computer, then paste this task:
 
 ```text

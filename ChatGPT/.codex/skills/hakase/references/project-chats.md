@@ -33,6 +33,8 @@ Build one short initial prompt that embeds the selected role's full scope from t
 
 For Terminal, add: identify the documented service commands, check existing processes/ports read-only, and report verified healthy services or pending startup without launching anything. For Deploy, add: identify documented release commands, environment/branch targets and validation requirements, reporting ambiguity without deploying or exposing secrets. Neither role's title authorizes operations beyond the user's actual task.
 
+Include this desktop handoff rule in initialized project chats and in new Feat/Fix/Explore task handoffs: native Windows UI work uses this computer's shared Eruna through the installed eruna skill and queue, with current requester/executor verification and a durable result matched by job ID. Never issue desktop input directly from the project chat or create an Eruna per project. Preserve normal browser routing and user authorization; initialization itself does not submit a desktop job.
+
 ## Checking other chats
 
 Chats can read relevant same-project status and focused history with native tools; they do not continuously share context. Reverify current evidence before relying on an older readiness report. Feat/Fix chats keep implementation and browser checks; they route authorized service lifecycle work to Terminal. Deploy checks the relevant task's matched final evidence and current repository state before an authorized release. Hakase tracks only work it actually delegated.

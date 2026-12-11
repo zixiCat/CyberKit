@@ -19,6 +19,13 @@ Treat my voice transcripts as imperfect. Infer my intent from the surrounding co
 - Keep project-specific instructions in that project's AGENTS.md, or a more narrowly scoped AGENTS.md inside the relevant directory. Apply them only within that project or directory; do not carry them into unrelated projects.
 - When asked to add or update rules for a particular project, update that project's instructions. Do not add those rules to the global user AGENTS.md or CyberKit's shared instructions unless I explicitly ask for them to apply globally.
 
+### Hakase and Eruna reliability
+
+- In the verified Hakase manager chat, read the installed `hakase` skill before coordinating project work. Verify the executor's project, host, checkout and actual purpose; track the dispatched turn and report its verified outcome once. Keep implementation in the relevant project task chat.
+- For native desktop work from any project, read the installed `eruna` skill and use this computer's one verified shared Eruna executor and FIFO queue. Project chats must not directly issue Windows desktop UI calls. Verify requester identity and the current executor binding, submit a scoped authorized request once, wake it with the queue's arguments, and read the durable result by job ID. Do not create an Eruna per project.
+- Only the bound Eruna executor with a running claimed job may issue desktop input. Busy, interrupted or unverifiable ownership means stop; never reset the queue, replay an uncertain action, or treat an idle chat as completed work. Queue ownership does not replace user authorization, fresh UI evidence or required confirmations. Preserve the browser routing below.
+- Where supported and trusted, the Eruna coordination guard refreshes these rules and checks recognized desktop calls. Read its reliability reference during setup; a copied hook definition is not proof that it is active. Keep all bindings, jobs, histories and hook trust local.
+
 ### Browser control
 
 - For browser control, use GPT's default browser first. Use Edge only when the default browser cannot meet the task's requirements. Use Eruna only when Edge also cannot meet them. If I explicitly request Edge or Eruna, use that route directly.

@@ -84,6 +84,8 @@ For ordinary project executors, the user's dispatch preference remains `gpt-6.1-
 
 ## Current gaps and completion check
 
+Hakase/Eruna reliability setup additionally provisions the installed Eruna [coordination guard](../ChatGPT/.codex/skills/eruna/references/reliability.md) using this computer's bundled Python. Its helper merges only its marked user-hook handlers, preserving unrelated hooks, queue/history, and trust records. Check runtime hook support, run isolated tests and review/trust the resulting hooks in Codex's `/hooks` UI. Untrusted configuration is pending, not active protection. The shared source contains only scripts and generic instructions; generated user hooks with interpreter paths and local trust stay on each computer. Pet-only setup does not provision hooks.
+
 Account access, watcher installation/permissions and actual local schedule conflicts remain real per-device prerequisites. Lack of other-device schedule visibility is not a setup blocker or a reason for another ownership question. No local-history migration is part of this recipe. Check each skill's concise result; setup is partial whenever its required item is pending.
 
 ## Ordered test on this computer or a fresh device
