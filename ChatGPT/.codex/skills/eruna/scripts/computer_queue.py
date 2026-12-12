@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import sqlite3
 import sys
@@ -37,7 +38,7 @@ def read_json(path):
 
 
 class Queue:
-    def __init__(self, directory):
+    def __init__(self, directory, existing=False):
         directory = Path(directory).expanduser()
         if not directory.is_absolute():
             raise ValueError("state directory must be absolute")
@@ -45,10 +46,18 @@ class Queue:
         for parent in (directory, *directory.parents):
             if (parent / ".git").exists() or (parent / "SKILL.md").exists():
                 raise ValueError("runtime state must be outside Git checkouts and skill folders")
-        directory.mkdir(parents=True, exist_ok=True)
+        if not existing:
+            directory.mkdir(parents=True, exist_ok=True)
         self.directory = directory
-        self.db = sqlite3.connect(directory / "queue.sqlite3", timeout=30, isolation_level=None)
+        database = directory / "queue.sqlite3"
+        if existing:
+            self.db = sqlite3.connect(database.as_uri() + "?mode=rw", uri=True, timeout=30,
+                                      isolation_level=None)
+        else:
+            self.db = sqlite3.connect(database, timeout=30, isolation_level=None)
         self.db.row_factory = sqlite3.Row
+        if existing:
+            return  # Recovery must not create a queue or change its schema.
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS config (key TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS jobs (
@@ -74,6 +83,12 @@ class Queue:
             raise ValueError("unknown job ID")
         return row
 
+    def idle_counts(self):
+        counts = dict(self.db.execute("SELECT status, count(*) FROM jobs GROUP BY status"))
+        if any(status not in ("completed", "blocked", "failed", "cancelled") for status in counts):
+            raise ValueError("queue has outstanding work or an unknown status; preserve the existing binding")
+        return counts
+
     @staticmethod
     def public(row):
         return {k: json.loads(row[k]) if k in ("payload", "result") and row[k] else row[k]
@@ -90,6 +105,8 @@ class Queue:
             raise
 
     def command(self, a):
+        if a.command == "replace-missing":
+            return self.replace_missing(a)
         if a.command == "init":
             require_text(a.executor, "executor")
             require_text(a.host, "host")
@@ -97,6 +114,8 @@ class Queue:
             row = self.db.execute("SELECT value FROM config WHERE key='executor'").fetchone()
             if row and json.loads(row[0]) != desired:
                 raise ValueError("executor binding differs; preserve the existing queue and investigate")
+            if not row:
+                self.idle_counts()
             self.db.execute("INSERT OR IGNORE INTO config VALUES ('executor', ?)", (canonical(desired),))
             return {"executor": desired, "state_dir": str(self.directory)}
         if a.command == "replace-archived":
@@ -111,11 +130,7 @@ class Queue:
             if binding != replacement:
                 if binding != previous:
                     raise ValueError("previous executor does not match the queue binding")
-                outstanding = self.db.execute(
-                    "SELECT 1 FROM jobs WHERE status IN ('queued','running','interrupted') LIMIT 1"
-                ).fetchone()
-                if outstanding:
-                    raise ValueError("queue has outstanding work; preserve the existing binding")
+                self.idle_counts()
                 self.db.execute("UPDATE config SET value=? WHERE key='executor'", (canonical(replacement),))
             return {"executor": replacement, "state_dir": str(self.directory)}
         if a.command == "status":
@@ -214,6 +229,75 @@ class Queue:
             self.db.execute("UPDATE jobs SET status='cancelled',note=?,updated=? WHERE id=?", (a.note, now(), a.id))
         return self.public(self.job(a.id))
 
+    def replace_missing(self, a):
+        """Caller verifies native discovery; this transaction checks local facts."""
+        for value, name in ((a.previous_executor, "previous executor"), (a.executor, "executor"),
+                            (a.operation_id, "operation ID"), (a.native_evidence, "native evidence")):
+            require_text(value, name)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", a.operation_id):
+            raise ValueError("operation ID must be 1-128 letters, digits, dots, underscores or hyphens")
+        if len(a.native_evidence) > 2000:
+            raise ValueError("native evidence must be a concise summary (at most 2000 characters)")
+        if a.host != "local" or not a.confirm_native_absence:
+            raise ValueError("requires this host's native local discovery and --confirm-native-absence")
+        previous = {"threadId": a.previous_executor, "hostId": a.host}
+        replacement = {"threadId": a.executor, "hostId": a.host}
+        if previous == replacement:
+            raise ValueError("replacement must be a different executor")
+
+        # Explicit adapter for builds with a verified current state_<n>.sqlite:
+        # threads(id, archived, archived_at). Never guess a DB or edit app state.
+        codex_home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex").expanduser().resolve()
+        metadata = Path(a.metadata_db).expanduser()
+        if not metadata.is_absolute():
+            raise ValueError("metadata database must be absolute")
+        metadata = metadata.resolve(strict=True)
+        if (metadata.parent != codex_home or not re.fullmatch(r"state_\d+\.sqlite", metadata.name)
+                or self.directory.parent != codex_home
+                or self.directory.name not in ("eruna", "computer-task")):
+            raise ValueError("use the verified current metadata and shared queue in this CODEX_HOME")
+        if all((codex_home / name / "queue.sqlite3").exists() for name in ("eruna", "computer-task")):
+            raise ValueError("Both legacy and Eruna queues exist; preserve and reconcile them")
+
+        counts = self.idle_counts()
+        rows = self.db.execute("SELECT value FROM config WHERE key='executor'").fetchall()
+        if len(rows) != 1:
+            raise ValueError("one existing executor binding required; use init for an unbound queue")
+        row = rows[0]
+        request = {"previous_executor": previous, "replacement_executor": replacement,
+                   "metadata_db": str(metadata), "native_evidence": a.native_evidence}
+        audit_key = "missing-executor-recovery:" + a.operation_id
+        prior = self.db.execute("SELECT value FROM config WHERE key=?", (audit_key,)).fetchone()
+        if prior:
+            audit = json.loads(prior[0])
+            if audit.get("request") != request or json.loads(row[0]) != replacement:
+                raise ValueError("operation ID or current binding differs from the recorded recovery")
+        elif json.loads(row[0]) != previous:
+            raise ValueError("previous executor does not exactly match the queue binding")
+
+        native = sqlite3.connect(metadata.as_uri() + "?mode=ro", uri=True, timeout=5)
+        try:
+            native.execute("PRAGMA query_only=ON")
+            native.execute("BEGIN")
+            if native.execute("SELECT id FROM threads WHERE id=?", (a.previous_executor,)).fetchall():
+                raise ValueError("previous executor exists in local metadata; it is not confirmed missing")
+            records = native.execute("SELECT archived,archived_at FROM threads WHERE id=?",
+                                     (a.executor,)).fetchall()
+            if len(records) != 1 or records[0][0] != 0 or records[0][1] is not None:
+                raise ValueError("replacement must exist exactly once and be active in local metadata")
+        finally:
+            native.close()
+        if not prior:
+            audit = {"action": "replace_missing_local_executor", "request": request,
+                     "verified_at": now(), "job_status_counts": counts}
+            updated = self.db.execute("UPDATE config SET value=? WHERE key='executor' AND value=?",
+                                      (canonical(replacement), row[0]))
+            if updated.rowcount != 1:
+                raise ValueError("executor binding changed; no recovery committed")
+            self.db.execute("INSERT INTO config(key,value) VALUES (?,?)", (audit_key, canonical(audit)))
+        return {"executor": replacement, "state_dir": str(self.directory),
+                "already_applied": bool(prior), "audit_config_key": audit_key}
+
 
 def default_state_dir():
     codex_home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
@@ -238,6 +322,14 @@ def parser():
     command.add_argument("--previous-executor", required=True)
     command.add_argument("--executor", required=True)
     command.add_argument("--host", required=True)
+    command = sub.add_parser("replace-missing")
+    command.add_argument("--previous-executor", required=True)
+    command.add_argument("--executor", required=True)
+    command.add_argument("--host", required=True)
+    command.add_argument("--metadata-db", required=True)
+    command.add_argument("--operation-id", required=True)
+    command.add_argument("--native-evidence", required=True)
+    command.add_argument("--confirm-native-absence", action="store_true")
     sub.add_parser("status")
     command = sub.add_parser("submit")
     command.add_argument("--request", required=True)
@@ -259,7 +351,7 @@ def main():
     queue = None
     try:
         args = parser().parse_args()
-        queue = Queue(args.state_dir)
+        queue = Queue(args.state_dir, existing=args.command == "replace-missing")
         print(json.dumps(queue.run(args), ensure_ascii=False, indent=2))
         return 0
     except (ValueError, OSError, sqlite3.Error) as error:
