@@ -80,7 +80,16 @@ Bare Hakase setup provisions one native completion heartbeat for the verified lo
 
 Project chats are an optional next step: ask `$hakase initialize project chats for MyApp`, substituting a project registered on this computer. The [project-chat workflow](../ChatGPT/.codex/skills/hakase/references/project-chats.md) reuses or initializes Terminal and Deploy roles without running services or releases; Feat/Fix/Explore chats remain specific to requested tasks. The existing installer copies the workflow with Hakase. Bare Windows setup does not create project roles for every project, and Git never carries their local bindings or chat histories.
 
-For ordinary project executors, the user's dispatch preference remains `gpt-6.1-sol` with high reasoning and Normal speed. The shared Eruna executor is the specific exception: use `model: "gpt-6.1-terra"` and `thinking: "medium"` on creation and every authorized queue wake/follow-up. Check destination availability. Current dispatch tools expose model/reasoning but no speed control, so they cannot enforce or verify Normal speed; select it manually in the app when available. Never edit global settings to approximate it.
+## Model preferences
+
+| Role | Model | Reasoning |
+| --- | --- | --- |
+| Hakase, ordinary project chats and new ActivityWatch tasks | GPT-6.3 Astra (`gpt-6.3-astra`) | `high` |
+| Shared Eruna desktop executor only | GPT-6.1 Terra (`gpt-6.1-terra`) | `medium` |
+
+Keep Normal speed for both. Set `speed: "standard"` on creation when supported. Pass the model and `thinking` on chat creation and follow-ups, including Eruna queue wakes. Omit fields the tool cannot send. Report unsupported settings and any unverified speed. Preserve existing schedules and global settings.
+
+The installer updates instructions and skills. Existing chats can retain their previous selection. Verify Hakase's model and reasoning with `read_thread` on each computer. If needed, select GPT-6.3 Astra and High in the existing manager's model picker. Check Eruna separately and leave its queue intact.
 
 ## Current gaps and completion check
 

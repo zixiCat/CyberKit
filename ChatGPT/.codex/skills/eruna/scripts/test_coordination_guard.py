@@ -89,9 +89,16 @@ class GuardTests(unittest.TestCase):
             self.assertIn("Eruna", result["hookSpecificOutput"]["additionalContext"])
             self.assertNotIn("PRIVATE FIXTURE", json.dumps(result))
 
-    def test_native_dispatch_gets_coordination_context(self):
-        result = guard.evaluate({"hook_event_name": "PreToolUse", "tool_name": "mcp__codex_app__send_message_to_thread", "tool_input": {}}, self.root)
-        self.assertIn("Terra/Medium", result["hookSpecificOutput"]["additionalContext"])
+    def test_context_and_dispatch_keep_both_model_preferences(self):
+        for event in ("SessionStart", "UserPromptSubmit", "PreToolUse"):
+            with self.subTest(event=event):
+                payload = {"hook_event_name": event, "tool_name": "mcp__codex_app__send_message_to_thread"}
+                reminder = guard.evaluate(payload, self.root)["hookSpecificOutput"]["additionalContext"]
+                self.assertIn("gpt-6.3-astra (High) for Hakase", reminder)
+                self.assertIn("Eruna executor uses gpt-6.1-terra (Medium)", reminder)
+                self.assertIn("Normal speed", reminder)
+                if event == "PreToolUse":
+                    self.assertIn("wake arguments", reminder)
 
     def test_install_preserves_unrelated_config_and_is_idempotent(self):
         initial = {"description": "User hooks", "privateSetting": 7, "hooks": {"Stop": [{"hooks": [{"type": "command", "command": "user-command"}]}]}}
@@ -108,6 +115,8 @@ class GuardTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), before)
         handlers = [h for groups in saved["hooks"].values() for group in groups for h in group.get("hooks", []) if h.get("statusMessage") == guard.MARKER]
         self.assertEqual(len(handlers), 3)
+        for handler in handlers:
+            self.assertLessEqual(len(guard.REMINDER), handler["additionalContextLimit"])
         self.assertFalse((self.root / "hook-trust.json").exists())
 
     def test_invalid_existing_hooks_are_preserved(self):

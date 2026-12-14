@@ -118,7 +118,31 @@ try {
     Write-Fixture $petBindings $localBindings
     $null = Install $petHome -PetsOnly
     Assert ([IO.File]::ReadAllText($petBindings) -ceq $localBindings) 'Pet-only update must preserve existing keybindings verbatim.'
-    Write-Output "PASS: $checks installer checks (fresh, keybindings replacement/backup/nulls, private preservation, repeat updates, rejection and pet-only)."
+    # Exercise the actual shipped role instructions with a separate, empty home.
+    $profileHome = Join-Path $fixture 'profile-home'
+    $null = & $installer -RepositoryPath $repository -CodexHomePath $profileHome
+    $main = 'model: "gpt-6\.3-astra".*?thinking: "high"'
+    $desktop = 'model: "gpt-6\.1-terra".*?thinking: "medium"'
+    foreach($relative in @('AGENTS.md','skills\hakase\SKILL.md','skills\hakase\references\project-chats.md',
+                            'skills\eruna\SKILL.md','skills\activitywatch-life-review\references\setup.md')) {
+        $text = [IO.File]::ReadAllText((Join-Path $profileHome $relative))
+        if($relative -like 'skills\activitywatch-*') {
+            Assert ($text -cmatch 'model: "gpt-6\.3-astra".*?reasoningEffort: "high"') 'New reviews need Astra High with the scheduler field.'
+        } elseif($relative -like 'skills\eruna\*') {
+            Assert ($text -cmatch $desktop) 'Eruna creation and wakes need Terra Medium.'
+        } else {
+            Assert ($text -cmatch $main) "Missing ordinary Astra High preference in $relative"
+            if($relative -notlike '*project-chats.md') {
+                Assert ($text -cmatch $desktop) "Missing Eruna exception in $relative"
+            }
+        }
+        $models = [regex]::Matches($text, 'model: "([^"]+)"')
+        foreach($model in $models) {
+            Assert ($model.Groups[1].Value -cin @('gpt-6.3-astra','gpt-6.1-terra')) "Unexpected dispatch model in $relative"
+        }
+        Assert ($text.Contains('Normal speed')) "Missing Normal speed preference in $relative"
+    }
+    Write-Output "PASS: $checks installer checks (fresh, keybindings replacement/backup/nulls, private preservation, repeat updates, rejection, pet-only and installed role preferences)."
 } finally {
     $temporaryRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
     if((Split-Path -Parent $fixture) -ne $temporaryRoot -or (Split-Path -Leaf $fixture) -notmatch '^cyberkit-install-test-[0-9a-f]{32}$') {

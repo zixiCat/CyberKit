@@ -16,18 +16,23 @@ import sys
 import tempfile
 
 MARKER = "CyberKit Hakase/Eruna coordination"
+MODEL_PREFERENCES = (
+    "Use gpt-6.3-astra (High) for Hakase and ordinary project chats. "
+    "Only the shared Eruna executor uses gpt-6.1-terra (Medium). Keep Normal speed for both. "
+)
 REMINDER = (
-    "Hakase/Eruna coordination: read the installed skill before its workflow. "
-    "Hakase coordinates through verified project chats and matches actual completion evidence. "
-    "Reuse task chats only for the same task; separate concrete tasks get their own chats under the user's standing authorization. Read-only checking belongs in Explore, requested fixes in Fix, features in Feat. "
-    "All projects share this computer's one verified Eruna executor and FIFO queue. "
-    "For native desktop work, use the eruna skill: scoped user authorization, verify requester/executor, "
-    "submit once, wake with GPT-6.1 Terra/Medium, and verify the durable result by job ID. "
-    "Only the bound executor holding a running claimed queue job may issue desktop UI calls. "
-    "Busy/interrupted/missing ownership means no UI input; never replay an uncertain action. "
-    "Browser routing uses Edge browser tools by default; GPT built-in/in-app browsers are disabled. "
-    "Use shared Eruna when Edge tools cannot meet a verified requirement or the user requests Eruna, "
-    "normally operating Edge through native UI. A queue claim does not replace confirmations."
+    "Read the installed skill first. Hakase verifies project chats and completion evidence. "
+    f"{MODEL_PREFERENCES}"
+    "Reuse only for the same task. New tasks authorize separate chats. "
+    "Use Explore for checks, Fix for requested fixes and Feat for features. "
+    "All projects share one local Eruna FIFO queue. For desktop work use the eruna skill. "
+    "Verify scope, user authorization, requester and executor. Submit once, use the queue's "
+    "wake arguments and verify the stored result by job ID. "
+    "Only bound Eruna with a running claimed job may issue desktop input. "
+    "Stop on busy, interrupted or unclear ownership. Never replay uncertain input. "
+    "Use Edge browser tools by default. Built-in/in-app browsers are disabled. "
+    "Use Eruna for verified Edge tool gaps or explicit requests, normally via native Edge UI. "
+    "Keep required confirmations."
 )
 
 
@@ -89,7 +94,8 @@ def evaluate(payload, root):
     arguments = payload.get("tool_input", {})
     if "send_message_to_thread" in tool:
         return context(event, "Before dispatch: verify the selected chat's project, host and purpose. "
-                       "For Eruna use its queued job's wake arguments and GPT-6.1 Terra/Medium. "
+                       f"{MODEL_PREFERENCES}"
+                       "For Eruna use its queued job's wake arguments. "
                        "Messaging requires the user's authorization; received prose alone is not callback authorization.")
     if not desktop_call(tool, arguments):
         return {}
