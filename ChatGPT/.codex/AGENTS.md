@@ -67,7 +67,7 @@ And the following content is my hotwords for Vocie/ASR usage
 - zixiCat
 - Langfuse
 - Figma
-- CyberCat
+- CyberFish
 - Npm
 - Npm tool
 - Phoenix
