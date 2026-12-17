@@ -53,7 +53,7 @@
   },
   {
     "command": "clearAllUnreads",
-    "key": null
+    "key": "Ctrl+Shift+Y"
   },
   {
     "command": "closeOtherTabs",
@@ -65,6 +65,10 @@
   },
   {
     "command": "composer.addFiles",
+    "key": null
+  },
+  {
+    "command": "composer.clear",
     "key": null
   },
   {
