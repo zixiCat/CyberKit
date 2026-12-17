@@ -231,7 +231,7 @@
   },
   {
     "command": "nextThread",
-    "key": null
+    "key": "Ctrl+Down"
   },
   {
     "command": "nextThreadNeedingAttention",
@@ -296,7 +296,7 @@
   },
   {
     "command": "previousThread",
-    "key": null
+    "key": "Ctrl+Up"
   },
   {
     "command": "recentThread1",
