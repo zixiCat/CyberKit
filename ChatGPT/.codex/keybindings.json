@@ -40,6 +40,14 @@
     "key": null
   },
   {
+    "command": "browser.bookmarkPage",
+    "key": null
+  },
+  {
+    "command": "browser.toggleAnnotationMode",
+    "key": null
+  },
+  {
     "command": "canvas.prompt",
     "key": null
   },
@@ -48,7 +56,19 @@
     "key": null
   },
   {
+    "command": "closeOtherTabs",
+    "key": null
+  },
+  {
     "command": "closeWindow",
+    "key": null
+  },
+  {
+    "command": "composer.addFiles",
+    "key": null
+  },
+  {
+    "command": "composer.openEnvironmentPicker",
     "key": null
   },
   {
@@ -69,10 +89,14 @@
   },
   {
     "command": "composer.submitInBackground",
-    "key": "CmdOrCtrl+Enter"
+    "key": null
   },
   {
-    "command": "copyConversationPath",
+    "command": "composer.toggleDictation",
+    "key": null
+  },
+  {
+    "command": "copyDeeplink",
     "key": null
   },
   {
@@ -84,15 +108,28 @@
     "key": null
   },
   {
+    "command": "copyWorkingDirectory",
+    "key": null,
+    "version": 1
+  },
+  {
     "command": "environmentAction1",
     "key": null
   },
   {
-    "command": "exitWorkspaceFullView",
+    "command": "file.findReferences",
     "key": null
   },
   {
-    "command": "file.findReferences",
+    "command": "file.goToDefinition",
+    "key": null
+  },
+  {
+    "command": "file.navigateBack",
+    "key": null
+  },
+  {
+    "command": "file.navigateForward",
     "key": null
   },
   {
@@ -148,16 +185,53 @@
     "key": "Alt+Shift+2"
   },
   {
+    "command": "goToLine",
+    "key": null
+  },
+  {
+    "command": "hardReloadBrowserPage",
+    "key": null
+  },
+  {
     "command": "markThreadUnread",
     "key": null
+  },
+  {
+    "command": "navigateBack",
+    "key": "MouseBack"
+  },
+  {
+    "command": "navigateBrowserBack",
+    "key": null
+  },
+  {
+    "command": "navigateBrowserForward",
+    "key": null
+  },
+  {
+    "command": "navigateForward",
+    "key": "MouseForward"
   },
   {
     "command": "newProjectlessTask",
     "key": null
   },
   {
+    "command": "newTab",
+    "key": null
+  },
+  {
     "command": "newTask",
-    "key": "CmdOrCtrl+N"
+    "key": null
+  },
+  {
+    "command": "nextTab",
+    "key": null,
+    "version": 1
+  },
+  {
+    "command": "nextThread",
+    "key": null
   },
   {
     "command": "nextThreadNeedingAttention",
@@ -168,7 +242,19 @@
     "key": null
   },
   {
+    "command": "openCommandMenu",
+    "key": null
+  },
+  {
+    "command": "openFolder",
+    "key": null
+  },
+  {
     "command": "openOrbit",
+    "key": null
+  },
+  {
+    "command": "openReviewTab",
     "key": null
   },
   {
@@ -177,6 +263,10 @@
   },
   {
     "command": "page.addComment",
+    "key": null
+  },
+  {
+    "command": "page.editSheetLink",
     "key": null
   },
   {
@@ -189,6 +279,23 @@
   },
   {
     "command": "page.formatNumberedList",
+    "key": null
+  },
+  {
+    "command": "presentation.duplicateSelection",
+    "key": null
+  },
+  {
+    "command": "presentation.editLink",
+    "key": null
+  },
+  {
+    "command": "previousTab",
+    "key": null,
+    "version": 1
+  },
+  {
+    "command": "previousThread",
     "key": null
   },
   {
@@ -216,7 +323,31 @@
     "key": null
   },
   {
+    "command": "redoAppAction",
+    "key": null
+  },
+  {
+    "command": "reloadBrowserPage",
+    "key": null
+  },
+  {
     "command": "renameThread",
+    "key": null
+  },
+  {
+    "command": "reopenClosedTab",
+    "key": null
+  },
+  {
+    "command": "searchChats",
+    "key": "Ctrl+Shift+S"
+  },
+  {
+    "command": "searchChatsPrevious",
+    "key": null
+  },
+  {
+    "command": "searchFiles",
     "key": null
   },
   {
@@ -229,6 +360,14 @@
   },
   {
     "command": "showWorkspaceTabView",
+    "key": null
+  },
+  {
+    "command": "stepWorkspaceLayout",
+    "key": null
+  },
+  {
+    "command": "switchToMode3",
     "key": null
   },
   {
@@ -272,7 +411,7 @@
     "key": null
   },
   {
-    "command": "toggleBottomPanel",
+    "command": "toggleFileTreePanel",
     "key": null
   },
   {
@@ -289,6 +428,14 @@
   },
   {
     "command": "toggleTerminal",
+    "key": null
+  },
+  {
+    "command": "toggleThreadPin",
+    "key": null
+  },
+  {
+    "command": "undoAppAction",
     "key": null
   }
 ]
