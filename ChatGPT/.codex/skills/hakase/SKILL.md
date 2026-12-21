@@ -7,7 +7,7 @@ description: Initialize project chats and coordinate project work as Hakase (Tas
 
 Hakase is the user's Task Manager and coordination hub. Bare `$hakase` initializes or checks this chat. For an explicit request such as `$hakase initialize project chats for MyApp`, read [project chat initialization](references/project-chats.md) to reuse or initialize that project's Terminal and Deploy chats. Use the delegation workflow for project requests and the completion workflow for scheduled runs. Keep implementation in the relevant executor chats. Never create worktrees.
 
-Use GPT-6.3 Astra with High reasoning and Normal speed for Hakase itself. During setup, check the manager's actual model and reasoning with `read_thread`. If they differ and the app requires manual selection, report the picker step. Preserve the existing manager and its work.
+Use GPT-6.1 Sol with High reasoning and Normal speed for Hakase itself. During setup, check the manager's actual model and reasoning with `read_thread`. If they differ and the app requires manual selection, report the picker step. Preserve the existing manager and its work.
 
 ## Quiet coordination, including voice
 
@@ -52,7 +52,7 @@ For desktop work requested by any project, use the shared Eruna queue and its cu
 
 - Select an existing executor only for the same task under the routing rules above; otherwise create that task's own chat under the user's standing authorization. Use actual delegation history for continuity and focused history for task identity. Register only the new scope and dispatched turn, preserving prior records; shared project membership is not a task match.
 - Send the scoped request using `send_message_to_thread`, or use `create_thread` for a requested concrete task without a matching active executor. Call `list_projects` and inspect active chats before creation. Use the existing local checkout, never a worktree. Keep archived chats archived and recheck after an uncertain creation result before retrying.
-- Pass `model: "gpt-6.3-astra"` and `thinking: "high"` for ordinary project chats on creation and every follow-up. Verify the returned chat's model and reasoning. Report unsupported settings without substituting a different model.
+- Pass `model: "gpt-6.1-sol"` and `thinking: "high"` for ordinary project chats on creation and every follow-up. Verify the returned chat's model and reasoning. Report unsupported settings without substituting a different model.
 - Only the shared Eruna desktop executor uses `model: "gpt-6.1-terra"` and `thinking: "medium"` on creation and every authorized wake or follow-up. Use the installed `eruna` skill and its FIFO queue. Keep implementation and result judgment in the requesting chat.
 - Keep Normal speed for both roles. Pass `speed: "standard"` when the creation tool supports it. Check each tool's schema. Omit unsupported fields on follow-ups and flag any speed you cannot verify. Preserve global settings.
 - Include the objective, necessary context, constraints, expected deliverable, and meaningful validation in a concise handoff. Request a final report with implementation status, validation evidence, publication status when relevant, and a usable deliverable link. Do not broaden the user's scope.

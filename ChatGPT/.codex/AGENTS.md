@@ -21,7 +21,7 @@ Treat my voice transcripts as imperfect. Infer my intent from the surrounding co
 
 ### Hakase and Eruna reliability
 
-- Use GPT-6.3 Astra (High) for Hakase and ordinary project chats. Pass `model: "gpt-6.3-astra"` and `thinking: "high"` on creation and follow-ups. Only the shared Eruna desktop executor uses `model: "gpt-6.1-terra"` and `thinking: "medium"`, including queue wakes. Keep Normal speed (`standard`) for both. Check destination support and report unavailable settings without substituting another model.
+- Use GPT-6.1 Sol (High) for Hakase and ordinary project chats. Pass `model: "gpt-6.1-sol"` and `thinking: "high"` on creation and follow-ups. Only the shared Eruna desktop executor uses `model: "gpt-6.1-terra"` and `thinking: "medium"`, including queue wakes. Keep Normal speed (`standard`) for both. Check destination support and report unavailable settings without substituting another model.
 
 - In the verified Hakase manager chat, read the installed `hakase` skill before coordinating project work. Verify the executor's project, host, checkout and actual purpose; track the dispatched turn and report its verified outcome once. Keep implementation in the relevant project task chat.
 - For native desktop work from any project, read the installed `eruna` skill and use this computer's one verified shared Eruna executor and FIFO queue. Project chats must not directly issue Windows desktop UI calls. Verify requester identity and the current executor binding, submit a scoped authorized request once, wake it with the queue's arguments, and read the durable result by job ID. Do not create an Eruna per project.

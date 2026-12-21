@@ -35,7 +35,7 @@ For browser control, use Microsoft Edge by default. GPT's built-in/in-app browse
 
 The [Hakase/Eruna reliability guard](ChatGPT/.codex/skills/eruna/references/reliability.md) adds concise coordination context and checks recognized desktop calls against this computer's existing Eruna queue ownership. Eruna's bare setup provisions local hooks using the current interpreter and skill paths; Codex review/trust is required before activation. The guard is tested without controlling the desktop and does not replace user authorization or all tool/runtime safeguards. Generated hooks, trust, bindings and histories stay local.
 
-Sign in to Codex or ChatGPT desktop on the new computer. Select **GPT-6.3 Astra**, **High** reasoning and **Normal** speed in the chat that will become Hakase, then paste this task:
+Sign in to Codex or ChatGPT desktop on the new computer. Select **GPT-6.1 Sol**, **High** reasoning and **Normal** speed in the chat that will become Hakase, then paste this task:
 
 ```text
 Set up this Windows computer from https://github.com/zixiCat/CyberKit.
@@ -46,7 +46,7 @@ Install/update AGENTS.md, the custom skills, and both bundled Hakase desktop pet
 
 On every full setup or update, use the latest remote main's ChatGPT/.codex/keybindings.json as authoritative and replace the entire <resolved CODEX_HOME>/keybindings.json file with it, backing up the old file locally. Never merge keybindings: remove local-only entries and preserve every explicit null unbinding from the repository. Pet-only installs leave keybindings untouched.
 
-Use GPT-6.3 Astra (gpt-6.3-astra) with High reasoning for Hakase and ordinary project chats, including follow-ups. Only the shared desktop executor uses GPT-6.1 Terra (gpt-6.1-terra) with Medium reasoning. Keep both at Normal speed (standard). Verify destination support and report unavailable settings.
+Use GPT-6.1 Sol (gpt-6.1-sol) with High reasoning for Hakase and ordinary project chats, including follow-ups. Only the shared desktop executor uses GPT-6.1 Terra (gpt-6.1-terra) with Medium reasoning. Keep both at Normal speed (standard). Verify destination support and report unavailable settings.
 
 Read the installed skills and perform their bare-setup workflows. Use $hakase to initialize and pin this chat as Hakase, the manager, with native Codex chat status and completion events. Provision one local three-minute Hakase completion monitor, paused when idle. Check the available ActivityWatch service and its daily task, and check reporting readiness.
 

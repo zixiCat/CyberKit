@@ -121,24 +121,24 @@ try {
     # Exercise the actual shipped role instructions with a separate, empty home.
     $profileHome = Join-Path $fixture 'profile-home'
     $null = & $installer -RepositoryPath $repository -CodexHomePath $profileHome
-    $main = 'model: "gpt-6\.3-astra".*?thinking: "high"'
+    $main = 'model: "gpt-6\.1-sol".*?thinking: "high"'
     $desktop = 'model: "gpt-6\.1-terra".*?thinking: "medium"'
     foreach($relative in @('AGENTS.md','skills\hakase\SKILL.md','skills\hakase\references\project-chats.md',
                             'skills\eruna\SKILL.md','skills\activitywatch-life-review\references\setup.md')) {
         $text = [IO.File]::ReadAllText((Join-Path $profileHome $relative))
         if($relative -like 'skills\activitywatch-*') {
-            Assert ($text -cmatch 'model: "gpt-6\.3-astra".*?reasoningEffort: "high"') 'New reviews need Astra High with the scheduler field.'
+            Assert ($text -cmatch 'model: "gpt-6\.1-sol".*?reasoningEffort: "high"') 'New reviews need Sol High with the scheduler field.'
         } elseif($relative -like 'skills\eruna\*') {
             Assert ($text -cmatch $desktop) 'Eruna creation and wakes need Terra Medium.'
         } else {
-            Assert ($text -cmatch $main) "Missing ordinary Astra High preference in $relative"
+            Assert ($text -cmatch $main) "Missing ordinary Sol High preference in $relative"
             if($relative -notlike '*project-chats.md') {
                 Assert ($text -cmatch $desktop) "Missing Eruna exception in $relative"
             }
         }
         $models = [regex]::Matches($text, 'model: "([^"]+)"')
         foreach($model in $models) {
-            Assert ($model.Groups[1].Value -cin @('gpt-6.3-astra','gpt-6.1-terra')) "Unexpected dispatch model in $relative"
+            Assert ($model.Groups[1].Value -cin @('gpt-6.1-sol','gpt-6.1-terra')) "Unexpected dispatch model in $relative"
         }
         Assert ($text.Contains('Normal speed')) "Missing Normal speed preference in $relative"
     }

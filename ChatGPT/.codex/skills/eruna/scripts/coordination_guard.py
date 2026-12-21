@@ -17,7 +17,7 @@ import tempfile
 
 MARKER = "CyberKit Hakase/Eruna coordination"
 MODEL_PREFERENCES = (
-    "Use gpt-6.3-astra (High) for Hakase and ordinary project chats. "
+    "Use gpt-6.1-sol (High) for Hakase and ordinary project chats. "
     "Only the shared Eruna executor uses gpt-6.1-terra (Medium). Keep Normal speed for both. "
 )
 REMINDER = (

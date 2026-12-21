@@ -84,12 +84,12 @@ Project chats are an optional next step: ask `$hakase initialize project chats f
 
 | Role | Model | Reasoning |
 | --- | --- | --- |
-| Hakase, ordinary project chats and new ActivityWatch tasks | GPT-6.3 Astra (`gpt-6.3-astra`) | `high` |
+| Hakase, ordinary project chats and new ActivityWatch tasks | GPT-6.1 Sol (`gpt-6.1-sol`) | `high` |
 | Shared Eruna desktop executor only | GPT-6.1 Terra (`gpt-6.1-terra`) | `medium` |
 
 Keep Normal speed for both. Set `speed: "standard"` on creation when supported. Pass the model and `thinking` on chat creation and follow-ups, including Eruna queue wakes. Omit fields the tool cannot send. Report unsupported settings and any unverified speed. Preserve existing schedules and global settings.
 
-The installer updates instructions and skills. Existing chats can retain their previous selection. Verify Hakase's model and reasoning with `read_thread` on each computer. If needed, select GPT-6.3 Astra and High in the existing manager's model picker. Check Eruna separately and leave its queue intact.
+The installer updates instructions and skills. Existing chats can retain their previous selection. Verify Hakase's model and reasoning with `read_thread` on each computer. If needed, select GPT-6.1 Sol and High in the existing manager's model picker. Check Eruna separately and leave its queue intact.
 
 ## Current gaps and completion check
 
