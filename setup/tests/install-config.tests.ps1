@@ -33,7 +33,7 @@ try {
     Write-Fixture $agentsSource $shared
     Write-Fixture $bindingsSource $bindings
     Write-Fixture (Join-Path $source 'setup\templates\agents-local.example.md') $template
-    foreach($name in @('activitywatch-life-review','personal-work-report','hakase','eruna')) {
+    foreach($name in @('activitywatch-life-review','personal-work-report','eruna')) {
         Write-Fixture (Join-Path $source "ChatGPT\.codex\skills\$name\SKILL.md") "# Synthetic $name"
     }
     foreach($name in @('hakase-simple','hakase-detailed')) {
@@ -51,7 +51,13 @@ try {
     Assert ([IO.File]::ReadAllText($agents) -ceq $expected) 'Fresh install must append exactly the generic template.'
     Assert ((Get-FileHash -LiteralPath $bindingsTarget).Hash -eq (Get-FileHash -LiteralPath $bindingsSource).Hash) 'Fresh keybindings must match source bytes exactly.'
     Assert ($first.skills_path -eq $skillPath) 'Explicit skills directory must be respected.'
+    Assert ('hakase' -notin $first.custom_skills -and $first.custom_skills.Count -eq 3) 'Fresh setup must not install a local manager.'
+    Assert (-not (Test-Path -LiteralPath (Join-Path $skillPath 'hakase\SKILL.md'))) 'Fresh setup must not create Hakase.'
+    Write-Fixture (Join-Path $skillPath 'hakase\SKILL.md') 'preserved installed manager'
+    Write-Fixture (Join-Path $skillPath 'task-manager\SKILL.md') "---`nname: task-manager`n---`n# Hakase (Task Manager)`n"
     Assert ((Install $fresh).changed_files -eq 0) 'Repeated fresh install must make zero changes.'
+    Assert ([IO.File]::ReadAllText((Join-Path $skillPath 'hakase\SKILL.md')) -ceq 'preserved installed manager') 'Installed manager must remain unchanged.'
+    Assert (Test-Path -LiteralPath (Join-Path $skillPath 'task-manager\SKILL.md')) 'Legacy manager manifest must remain untouched.'
     foreach($relative in $sentinels) {
         Assert ([IO.File]::ReadAllText((Join-Path $fresh $relative)) -ceq "untouched $relative") "Unrelated file changed: $relative"
     }
@@ -123,7 +129,7 @@ try {
     $null = & $installer -RepositoryPath $repository -CodexHomePath $profileHome
     $main = 'model: "gpt-6\.1-sol".*?thinking: "high"'
     $desktop = 'model: "gpt-6\.1-terra".*?thinking: "medium"'
-    foreach($relative in @('AGENTS.md','skills\hakase\SKILL.md','skills\hakase\references\project-chats.md',
+    foreach($relative in @('AGENTS.md',
                             'skills\eruna\SKILL.md','skills\activitywatch-life-review\references\setup.md')) {
         $text = [IO.File]::ReadAllText((Join-Path $profileHome $relative))
         if($relative -like 'skills\activitywatch-*') {
@@ -132,9 +138,7 @@ try {
             Assert ($text -cmatch $desktop) 'Eruna creation and wakes need Terra Medium.'
         } else {
             Assert ($text -cmatch $main) "Missing ordinary Sol High preference in $relative"
-            if($relative -notlike '*project-chats.md') {
-                Assert ($text -cmatch $desktop) "Missing Eruna exception in $relative"
-            }
+            Assert ($text -cmatch $desktop) "Missing Eruna exception in $relative"
         }
         $models = [regex]::Matches($text, 'model: "([^"]+)"')
         foreach($model in $models) {

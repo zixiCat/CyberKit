@@ -1,4 +1,0 @@
-interface:
-  display_name: "Hakase"
-  short_description: "Initialize project chats and coordinate their work"
-  default_prompt: "Use $hakase to initialize this chat as Hakase, my Task Manager, with quiet delegation and completion tracking."

@@ -1,4 +1,4 @@
-"""Local Hakase/Eruna hook: concise context and cooperative desktop ownership check.
+"""Local Eruna hook: concise context and cooperative desktop ownership check.
 
 No UI calls, queue writes, transcript reads, authorization grants or trust changes.
 """
@@ -15,13 +15,14 @@ import subprocess
 import sys
 import tempfile
 
+# Retain the legacy marker to update existing managed hooks without duplication.
 MARKER = "CyberKit Hakase/Eruna coordination"
 MODEL_PREFERENCES = (
-    "Use gpt-6.1-sol (High) for Hakase and ordinary project chats. "
+    "Use gpt-6.1-sol (High) for ordinary project chats. "
     "Only the shared Eruna executor uses gpt-6.1-terra (Medium). Keep Normal speed for both. "
 )
 REMINDER = (
-    "Read the installed skill first. Hakase verifies project chats and completion evidence. "
+    "Read the installed skill first for Eruna work. Verify project identity and actual completion evidence. "
     f"{MODEL_PREFERENCES}"
     "Reuse only for the same task. New tasks authorize separate chats. "
     "Use Explore for checks, Fix for requested fixes and Feat for features. "

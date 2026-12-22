@@ -94,7 +94,7 @@ class GuardTests(unittest.TestCase):
             with self.subTest(event=event):
                 payload = {"hook_event_name": event, "tool_name": "mcp__codex_app__send_message_to_thread"}
                 reminder = guard.evaluate(payload, self.root)["hookSpecificOutput"]["additionalContext"]
-                self.assertIn("gpt-6.1-sol (High) for Hakase", reminder)
+                self.assertIn("gpt-6.1-sol (High) for ordinary project chats", reminder)
                 self.assertIn("Eruna executor uses gpt-6.1-terra (Medium)", reminder)
                 self.assertIn("Normal speed", reminder)
                 if event == "PreToolUse":
