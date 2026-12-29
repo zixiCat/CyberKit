@@ -142,7 +142,7 @@
   },
   {
     "command": "focusMainChat",
-    "key": null
+    "key": "Alt+D"
   },
   {
     "command": "focusPageBlockControls",
@@ -255,7 +255,7 @@
   },
   {
     "command": "openOrbit",
-    "key": null
+    "key": "Ctrl+Shift+D"
   },
   {
     "command": "openReviewTab",
